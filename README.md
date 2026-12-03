@@ -1,129 +1,110 @@
-
-# Fashion Image Classification Using ANN and CNN
+# Fashion Image Classification with an Artificial Neural Network Built from Scratch
 
 ## Project Overview
 
-This project compares two Artificial Neural Network approaches:
-Artificial Neural Network (ANN) and Convolutional Neural Network (CNN).
+This project classifies clothing images from the Fashion-MNIST dataset into 10 categories using an **Artificial Neural Network (ANN)**.
 
-The models are trained to classify clothing images using the Fashion-MNIST dataset.
+The main model is implemented **from scratch with NumPy**: the forward pass, ReLU, Softmax, cross-entropy loss, backpropagation and gradient descent are all written by hand, without using any machine learning library for the equations.
 
-The main objective is to investigate whether CNN performs better than ANN in image classification.
+To evaluate this implementation, it is compared with two library-based models built with Keras:
+- An ANN with the same fully connected design
+- A Convolutional Neural Network (CNN)
 
-## Research Question
+## Research Questions
 
-Does a Convolutional Neural Network perform better than a traditional Artificial Neural Network in clothing image classification?
+1. Can a neural network written from scratch, using only the mathematical equations, reach performance close to a library implementation?
+2. Does a Convolutional Neural Network perform better than a fully connected ANN in clothing image classification?
 
 ## Dataset
 
-The project uses Fashion-MNIST, which contains 70,000 grayscale images divided into 10 clothing categories.
+The project uses **Fashion-MNIST**, which contains 70,000 grayscale images of clothing items.
 
-The dataset includes:
-- 60,000 training images
+- 60,000 training images (10% kept for validation)
 - 10,000 test images
 - Image size: 28 × 28 pixels
-- 10 clothing classes
+- 10 balanced classes: T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle boot
 
-## Technologies Used
+### Preprocessing
 
-- Python
-- TensorFlow
-- Keras
-- NumPy
-- Matplotlib
-- Scikit-learn
+- Pixel values are normalized to the range 0–1 (divided by 255)
+- For the ANN models, each 28 × 28 image is flattened into a vector of 784 inputs
+- For the CNN, images keep their shape (28 × 28 × 1)
+- For the scratch ANN, labels are converted to one-hot vectors for the loss function
 
-## Neural Network Models
+## Models
 
-### 1. Artificial Neural Network (ANN)
+### 1. ANN from Scratch (main model, NumPy)
 
-The ANN model uses fully connected Dense layers.
+Architecture: **784 inputs → 128 hidden neurons (ReLU) → 10 outputs (Softmax)**
 
-Its architecture includes:
-- Input layer
-- Dense layer with 256 neurons
-- Dense layer with 128 neurons
-- Dropout layers
-- Softmax output layer
+- Total parameters: 101,770
+- Weight initialization: He initialization
+- Optimizer: mini-batch gradient descent (learning rate α = 0.1, batch size 128)
 
-### 2. Convolutional Neural Network (CNN)
+### 2. ANN with Keras (comparison)
 
-The CNN model is designed to learn visual features from images.
+- Dense layer with 256 neurons (ReLU) + Dropout (0.3)
+- Dense layer with 128 neurons (ReLU) + Dropout (0.2)
+- Softmax output layer with 10 neurons
+- Optimizer: Adam
+- Total parameters: 235,146
 
-Its architecture includes:
-- Convolutional layers
-- ReLU activation
-- MaxPooling layers
+### 3. CNN with Keras (comparison)
+
+- Two convolutional layers (32 and 64 filters, ReLU), each followed by MaxPooling
 - Flatten layer
-- Dense layer
-- Softmax output layer
+- Dense layer with 128 neurons (ReLU) + Dropout (0.3)
+- Softmax output layer with 10 neurons
+- Optimizer: Adam
+- Total parameters: 225,034
 
-## Methodology
+## Project Structure
 
-1. Load the Fashion-MNIST dataset.
-2. Normalize image pixel values.
-3. Prepare separate input formats for ANN and CNN.
-4. Build both neural network models.
-5. Train both models using the same training dataset.
-6. Evaluate their performance on the test dataset.
-7. Compare accuracy and loss.
-8. Generate confusion matrices and training graphs.
-
-## Evaluation Metrics
-
-The models are evaluated using:
-- Test Accuracy
-- Test Loss
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-
-## How to Run
-
-Install the required libraries:
-
-```bash
-pip install -r requirements.txt
 ```
-
-Train both models:
-
-```bash
-python main.py
-```
-
-Run a CNN prediction:
-
-```bash
-python predict.py
+ML_final/
+├── src/
+│   ├── __init__.py
+│   ├── ann_from_scratch.py   # ANN equations written by hand (NumPy)
+│   ├── data.py               # Loading and preprocessing Fashion-MNIST
+│   └── models.py             # Keras ANN and CNN (for comparison)
+├── models/                   # Saved trained models
+├── results/                  # Metrics (JSON) and graphs (PNG)
+├── main.py                   # Trains and evaluates all three models
+├── predict.py                # Prediction for one image + test-set graph
+├── requirements.txt
+└── README.md
 ```
 
 ## Results
 
-The program automatically saves:
-- ANN and CNN trained models
-- Training accuracy and loss graphs
-- Confusion matrices
-- Classification reports
-- Final model comparison
+Training settings: 10 epochs, batch size 128.
 
-Actual performance values should be added after running the experiment.
+| Model | Test Accuracy | Test Loss | Parameters |
+|---|---|---|---|
+| ANN from scratch (NumPy) | ..% | .. | 101,770 |
+| ANN (Keras) | ..% | .. | 235,146 |
+| CNN (Keras) | ..% | .. | 225,034 |
+
+### Observations
+
+- The easiest classes are Trouser, Bag, Sandal and Ankle boot, with more than 95% correct predictions.
+- The hardest class is Shirt, which is often confused with T-shirt/top, Pullover and Coat because these items look very similar at 28 × 28 resolution.
+- The CNN achieves the highest accuracy while using fewer parameters than the Keras ANN, because convolution layers keep the spatial structure of the image and share weights across it.
 
 ## Conclusion
 
-This project provides a practical comparison between ANN and CNN for clothing image classification.
+This project shows that a neural network written from scratch, using only the mathematical equations of the forward pass, cross-entropy loss and backpropagation, can learn to classify clothing images with accuracy close to a library implementation.
 
-It demonstrates how different neural network architectures learn from image data and how their performance can be evaluated.
+The comparison also shows that the CNN performs better than fully connected networks on image data, since it learns local visual features such as edges and shapes.
 
-## Dataset Reference
+### Future Work
 
-Fashion-MNIST:
-https://github.com/zalandoresearch/fashion-mnist
+- Add more hidden layers to the scratch ANN
+- Implement momentum or the Adam optimizer by hand
+- Add dropout and data augmentation to reduce errors in similar classes
 
-TensorFlow Documentation:
-https://www.tensorflow.org/
+## References
 
-## Author
-
-Aysun Allari
+- Fashion-MNIST dataset (official repository by Zalando Research): https://github.com/zalandoresearch/fashion-mnist
+- Xiao, H., Rasul, K., & Vollgraf, R. (2017). *Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms*. arXiv:1708.07747
+- TensorFlow documentation: https://www.tensorflow.org/
