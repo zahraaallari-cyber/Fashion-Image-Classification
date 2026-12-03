@@ -1,0 +1,82 @@
+{
+    "model": "ANN_Scratch",
+    "test_loss": 0.3704446256160736,
+    "test_accuracy": 0.8667,
+    "parameters": 101770,
+    "train_time_sec": 4.3,
+    "classification_report": {
+        "T-shirt/top": {
+            "precision": 0.7627551020408163,
+            "recall": 0.897,
+            "f1-score": 0.8244485294117647,
+            "support": 1000.0
+        },
+        "Trouser": {
+            "precision": 0.982706002034588,
+            "recall": 0.966,
+            "f1-score": 0.9742813918305597,
+            "support": 1000.0
+        },
+        "Pullover": {
+            "precision": 0.7571701720841301,
+            "recall": 0.792,
+            "f1-score": 0.7741935483870968,
+            "support": 1000.0
+        },
+        "Dress": {
+            "precision": 0.8702970297029703,
+            "recall": 0.879,
+            "f1-score": 0.8746268656716418,
+            "support": 1000.0
+        },
+        "Coat": {
+            "precision": 0.7777777777777778,
+            "recall": 0.777,
+            "f1-score": 0.7773886943471736,
+            "support": 1000.0
+        },
+        "Sandal": {
+            "precision": 0.9321705426356589,
+            "recall": 0.962,
+            "f1-score": 0.9468503937007874,
+            "support": 1000.0
+        },
+        "Shirt": {
+            "precision": 0.751696065128901,
+            "recall": 0.554,
+            "f1-score": 0.6378814047207829,
+            "support": 1000.0
+        },
+        "Sneaker": {
+            "precision": 0.9341438703140831,
+            "recall": 0.922,
+            "f1-score": 0.9280322093608455,
+            "support": 1000.0
+        },
+        "Bag": {
+            "precision": 0.9327569644572526,
+            "recall": 0.971,
+            "f1-score": 0.9514943655071043,
+            "support": 1000.0
+        },
+        "Ankle boot": {
+            "precision": 0.9575328614762386,
+            "recall": 0.947,
+            "f1-score": 0.9522373051784816,
+            "support": 1000.0
+        },
+        "accuracy": 0.8667,
+        "macro avg": {
+            "precision": 0.8659006387652417,
+            "recall": 0.8667,
+            "f1-score": 0.8641434708116238,
+            "support": 10000.0
+        },
+        "weighted avg": {
+            "precision": 0.8659006387652416,
+            "recall": 0.8667,
+            "f1-score": 0.8641434708116238,
+            "support": 10000.0
+        }
+    }
+}

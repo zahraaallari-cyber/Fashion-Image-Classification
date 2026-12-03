@@ -1,0 +1,24 @@
+{
+    "ANN_Scratch": {
+        "test_accuracy": 0.8667,
+        "test_loss": 0.3704446256160736,
+        "macro_f1": 0.8641434708116238,
+        "parameters": 101770,
+        "train_time_sec": 4.3
+    },
+    "ANN": {
+        "test_accuracy": 0.8784000277519226,
+        "test_loss": 0.3436109721660614,
+        "macro_f1": 0.8773144547716878,
+        "parameters": 235146,
+        "train_time_sec": 16.0
+    },
+    "CNN": {
+        "test_accuracy": 0.9093000292778015,
+        "test_loss": 0.2593597173690796,
+        "macro_f1": 0.9082332095471054,
+        "parameters": 225034,
+        "train_time_sec": 43.3
+    },
+    "better_model": "CNN"
+}
